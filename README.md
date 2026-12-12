@@ -1,6 +1,6 @@
 # Demoblaze – Playwright Automation Testing
 
-
+**Project status: In progress**
 ## Project Overview
 
 This is an ongoing end-to-end web automation testing project for [Demoblaze](https://www.demoblaze.com/), a demo e-commerce application. The project uses Playwright with JavaScript and follows the Page Object Model (POM) design pattern to build reusable, maintainable, and scalable automated tests.
@@ -61,7 +61,7 @@ The following table documents current development scope and planned scenarios. S
 
 | Module | Test scenario | Expected result | Status |
 | --- | --- | --- | --- |
-| Signup | Register with a unique username | `Sign up successful.` | In development |
+| Signup | Register with a new username | `Sign up successful.` | In development |
 | Signup | Register with an existing username | `This user already exist.` | In development |
 | Signup | Enter credentials and close signup modal | Signup modal is hidden | In development |
 | Signup | Empty username or password | Validation alert is displayed | Planned |
@@ -78,41 +78,6 @@ The following table documents current development scope and planned scenarios. S
 ## Framework Design and Key Concepts
 
 The framework uses page objects to encapsulate locators, browser actions, and reusable assertions. Spec files focus on test scenarios, while JSON files provide input values and expected messages.
-
-### Dynamic test data
-
-Unique signup usernames can be generated using a timestamp to reduce collisions during repeated execution:
-
-```javascript
-const username = data.username + Date.now()
-```
-
-Duplicate-registration tests should deliberately reuse a registered username. Login tests require a valid registered test account, and tests should avoid relying on execution order.
-
-### JavaScript alert handling
-
-`Promise.all()` allows the test to start waiting for an alert before triggering the action that produces it. The alert is accepted and the actual message is compared with the expected message.
-
-```javascript
-await Promise.all([
-    obj.alertmessage(data.invalidusermessage),
-    obj.logindata(username, password)
-])
-
-await obj.closepopup()
-await obj.invalidloginassertion()
-```
-
-Example reusable page method:
-
-```javascript
-async alertmessage(expectedmessage) {
-    const dialog = await this.page.waitForEvent('dialog')
-    const actualmessage = dialog.message()
-    await dialog.accept()
-    expect(actualmessage).toBe(expectedmessage)
-}
-```
 
 ### Login assertions
 
@@ -200,7 +165,7 @@ npx allure generate ./allure-results --clean
 npx allure open ./allure-report
 ```
 
-Screenshots, videos, and traces can be captured through Playwright configuration to support failure analysis. Report screenshots and execution evidence will be added as the project develops.
+Screenshots, videos, and traces can be captured through Playwright configuration to support failure analysis. Execution evidence will be added as the project develops.
 
 ## Roadmap
 
