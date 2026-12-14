@@ -43,7 +43,7 @@ export class Login
         await expect(this.login).toBeVisible()
     }
 
-    async alertmessage()
+    async alertmessagehandling()
     {
         this.page.on('dialog', async dilbox=>{
             expect(dilbox.message()).toBe('User does not exist.')

@@ -20,13 +20,16 @@ export class Signup{
         await this.sign.click()
         await this.username.fill(usernamevalue)
         await this.password.fill(passwordvalue)
-        await this.signbutton.click()
+        
     }
-    async signupandclose(usernamevalue,passwordvalue)
+    async signupclick()
+    {
+        await this.signbutton.click()
+
+    }
+    async signupandclose()
     {   
-        await this.sign.click()
-        await this.username.fill(usernamevalue)
-        await this.password.fill(passwordvalue)
+       
         await this.closebutton.click()
 
     }

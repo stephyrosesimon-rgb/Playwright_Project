@@ -9,7 +9,7 @@ test('signup and handling successmessage',async({page})=>{
     await obj.navigatetoapplication()
     await obj.applicationpageassertion() 
     await obj.signupdata(username,password)
-    await obj.alertsuccessmessage     
+    await obj.alertsuccessmessage()     
     
 })
 test('signup and handling duplicatemessage',async({page})=>{
@@ -19,6 +19,7 @@ test('signup and handling duplicatemessage',async({page})=>{
     await obj.navigatetoapplication()
     await obj.applicationpageassertion() 
     await obj.signupdata(username,password)
+    await obj.signupclick()
     await obj.alertduplicatemessage()     
     
 })
@@ -28,6 +29,7 @@ test('signup and close',async({page})=>{
     const obj=new Signup(page)
     await obj.navigatetoapplication()
     await obj.applicationpageassertion()
-    await obj.signupandclose(username,password)
+    await obj.signupdata(username,password)
+    await obj.signupandclose()
    
 })
